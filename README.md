@@ -1,51 +1,54 @@
-# Lanternwake
+# Croft
 
-[**Download the latest signed Android APK**](https://github.com/maccam912/colonytd/releases/latest) · [All numbered builds](https://github.com/maccam912/colonytd/releases) · [Build status](https://github.com/maccam912/colonytd/actions/workflows/android.yml)
+Six neighbours take out a lease on a patch of farmland. You decide where to build, who does the work and which way the boars will come when the granary is full.
 
-![The keeper looks out over the archipelago at dusk](docs/title.png)
+**[Download the latest Android APK](https://github.com/maccam912/colonytd/releases/latest)** · [First morning](docs/morning.png) · [Village roll](docs/elders.png) · [A theft in progress](docs/cargo.png)
 
-Twenty-four lighthouses have gone dark. Your mother is keeping watch at the last one. Follow her chart, build a community on each island and find out why the spirits follow the lights.
+![Autumn rain falling on a third-year village with fields, workshops and a palisade](docs/year3.png)
 
-Lanternwake is an offline, landscape Godot strategy game for ARM Android phones and tablets. Every keeper you send to sea or post in a tower is one fewer pair of hands in the village. Untimed mornings give you time to make those choices. Nights play out in real time with pause and double speed.
+Croft is a single-player, offline colony game for Android. It runs in landscape. Choose a layout in Clover Vale, the Fens or High Tor, then choose how often and how hard the village will be pressed. You can keep three villages on the same device.
 
-## Play
+## A first spring
 
-On the [release page](https://github.com/maccam912/colonytd/releases/latest), download the file named `Lanternwake-<build>.apk`. Open the APK on your Android device. Use later builds from the same repository to update in place and keep local saves. The game has no ads, accounts or in-app purchases.
+1. **Put food on the table.** Open **Build → Food**. A fishery needs two by two plots beside water. An orchard needs three by three plots on land. Tap a spot and confirm the order. Gatherers will clear trees and rocks before builders start.
+2. **Organise the work.** Open **People**. Tap a number to cycle between normal, high, off and low priority for a trade. The line below it shows experience. Tap a name to see a person's friend, health, needs and skills or follow them through the village.
+3. **Prepare for winter.** Use a windmill to grind grain and a bakehouse to make meals. Grow flax in a second field and put a weaver to work on winter cloth. Keep timber for heat. In **Stores** you can set production targets and see how food, population, morale and wood have changed.
+4. **Leave a gap.** Tap **Defend** and watch the gold route as you place a palisade. Tap two endpoints to order a whole stretch. Wickets give your villagers shortcuts. Leave one public way to the food and put briars, snares and towers along it. A volunteer on watch gives up time at their usual job to improve a tower's reach and speed during a raid.
 
-- **Set sail** for Wickhaven. Place two Lookouts beside bends in the sandy trail. Tap a marked plot to see the firing circle and which keeper will take the post. Your founding crew already works a fishery and a woodcutting camp.
-- **Build a colony.** Set a Quarry next to rocks and make room for newcomers with a Cottage. Tap a building to inspect it. You can assign the best available keeper automatically or use Crew to swap two people. They remember their training.
-- **Watch the stores.** The shelf above the island shows expected net changes at dawn, including meals. Tap a supply or the captain’s message for the colony log. Send spare hands on voyages from the Harbour under Towers. A Star loft makes ink for discoveries and advanced towers.
-- **Defend the light.** Check Next tide to learn what is coming. At night the little ship sails toward the sun as you clear the wave. Tap a spirit to direct fire, or tap a tower to change its priority. Still tide stops the wave, Quickfire accelerates your towers and Flare strikes a spot you choose. Each recharges independently.
-- **Return home.** Open the gear menu to save and visit the island chart or rewind the current morning. Every island has a separate save. An interrupted night resumes paused. Sound, music, hints and motion are adjustable.
+Drag to pan. Pinch to zoom. The home key centres the view. You can plan at a standstill, run at normal speed or accelerate to 3× or 8×. Village books pause the clock. The menu has a field guide, sound and motion controls, a raid warning setting and an option to rewind to dawn.
 
-![The settlement at Wickhaven before the eighth night](docs/colony.png)
+## The trip home
 
-## The campaign
+![A pack of wolves carrying food through the opening in a winter palisade](docs/incursion.png)
 
-![The navigator’s chart of Briar Sound](docs/chart.png)
+An intruder picks a stocked hall or granary. Boars and wolves want food. Thieves prefer coins and cloth. Bandits look for tools first. Move goods between stores or close a granary to deliveries to change what is worth visiting.
 
-Six chapters span 24 settlements and 405 nights. Each region opens with one landing. Clear the next two islands in either order to unlock the fourth. Spend medals on eight guild upgrades for new voyages. You can refund them freely. Win an island to continue in endless mode with that settlement intact.
+The pathfinder minimises the number of barriers crossed before comparing walking distance. **Any open route beats breaking a wall.** Water is impassable. Tower range, traps and slow ground do not deter a visitor from taking an otherwise short path. Ordinary buildings allow passage. Only finished palisades and wickets can force a breach.
 
-Each island awards up to three medals for survival, finishing at or above 75% light and meeting a local colony goal. Replays preserve previous medals. Calm, Keeper and Tempest difficulty are available on every island. Tempest victories and endless records are tracked separately.
+A thief who reaches the store takes actual inventory and retraces the squares walked in, more slowly under the weight of the goods. If a builder finishes a barrier across that trail, the thief finds a way back to the same entry point. Scaring off a carrier recovers the load. Anything that crosses the boundary is lost. Check **Parish → Raids** for the reckoning.
 
-![The Bellwyrm arrives at Rain's End in a squall](docs/night.png)
+## The five-year lease
 
-The campaign targets about ten hours on Keeper at normal speed. A deterministic playthrough with all 72 medals took about 365 simulated minutes of combat. Averaging another 35 seconds of planning per morning brings the total to ten hours. Reading, retries, strategic choices and double speed will change this. Human completion time has not been measured.
+Each day lasts three minutes at 1×. Ten days make a season. The earliest freehold takes 200 days, or ten hours of simulation at normal speed. Time spent planning, fast-forwarding and recovering from setbacks changes the length of a playthrough.
 
-## Run from source
+Build a market and fill town orders for the abbey, drovers and wharf. Each year opens a public project. After five winters the last deed calls for 30 residents, 50 orders, all five projects and the final payment. A missed deadline leaves the lease open. Once the villagers own the land, rent ends and play continues.
 
-Install Git LFS, Godot 4.7.x and Python 3. The Android workflow uses Godot 4.7.2. All finished assets ship in the repository.
+Croft installs as `dev.maccam912.croft` and starts fresh. The earlier [Lanternwake build 3001](https://github.com/maccam912/colonytd/releases/tag/build-3001) and its saves are separate.
+
+## Run and verify
+
+Install Git LFS and Godot 4.7. CI pins Godot 4.7.2. From a checkout, run the following.
 
 ```sh
 git lfs install
-git clone https://github.com/maccam912/colonytd.git
-cd colonytd
 git lfs pull
-git lfs fsck
 python3 tools/check.py
-godot --path .
+godot --headless --script tools/season.gd
+godot
 ```
 
-On desktop, click in place of a tap. Space starts a night or pauses combat. Escape backs out of menus. Set `GODOT_BIN` if your Godot executable has a different name or path.
+The checks import the project, start the main scene and exercise jobs, the economy, route planning, theft, save recovery and touch input. The five-year simulation uses seed 137 on Ordinary and places orders through the same game rules. Run it with `-- --snapshots`, then run `godot --script tools/gallery.gd` on a graphical desktop to capture the UI and campaign in `build/prints`.
 
-See the [design and testing notes](docs/design.md), [audio sources](docs/audio.md), [original interface art, Wharf typeface and title art prompt](docs/art.md) and [Android release process](docs/releases.md). The project includes the [Godot license](assets/Godot.txt) and the font licenses for [Young Serif](assets/fonts/YoungSerif-OFL.txt) and [Atkinson Hyperlegible](assets/fonts/atkinsonhyperlegible-OFL.txt).
+The [Android workflow](.github/workflows/android.yml) tests and signs an ARM APK for each commit pushed to main. Build numbers use 1,000 times the workflow run number plus the position in the push. The [publisher](.github/scripts/publish.py) checks the digest, attaches the APK and SHA256SUMS.txt to a full release and keeps the highest published number marked Latest. The [verification workflow](.github/workflows/check.yml) also plays through the lease on pull requests or manual dispatch.
+
+[Art, sound, generators and licenses](docs/art.md)

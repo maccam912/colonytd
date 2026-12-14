@@ -1,25 +1,31 @@
-# Painting Lanternwake
+# Making Croft
 
-The chart sits on a plank desk. Its island thumbnails use the same paintings as the playable terrain. During the day the keeper’s cabinet shows building sketches, costs and the next tide. At sunset the cabinet opens onto a night sky, the voyage from moon to sun and three controls for the watch. Selecting Quiet in settings holds the decorative motion still.
+## The cover
 
-The hand-lettered title is a single sprite with a hanging lamp inside the L. Wharf is the small pixel typeface used for the counters, tabs and keys. Its source stores each row of ink as a byte. The lettering is drawn at two screen units per pixel for a nominal 24-unit label. Young Serif sets headings and Atkinson Hyperlegible sets reading text.
+The full illustration lives in [art/cover.png](../art/cover.png). I used the built-in ImageGen tool with the following prompt. Godot paints the type, grain ornaments, controls and drifting flecks over the illustration at runtime.
 
-The finished assets are in Git LFS. To redraw the interface from the project root, run these scripts with [uv](https://docs.astral.sh/uv/). Godot imports the resulting textures and font on its next editor launch.
-
-```sh
-uv run tools/wordmark.py
-uv run tools/wharf.py
-uv run tools/portraits.py
-uv run tools/cartography.py
-uv run tools/joinery.py
+```text
+Use case: illustration-story
+Asset: A striking hand-painted landscape key art cover illustration for an original rural settlement management game, wide cinematic 2:1, goes behind a menu. No text, no lettering or borders.
+Scene: Patchwork fields in the rolling English countryside at late-summer harvest under a kingfisher blue sky with big warm cream clouds. In the right foreground a charismatic stocky dark wild boar in three-quarter profile runs off to the right with an entire ripe red apple in its mouth, surprised and mischievous, scattering wheat, white cream tusks and wiry bristles. Behind it an open farm gate leads along a palisade into a little prosperous medieval farm village, warm white plaster cottages with timber beams and red roofs and golden thatch, a fantastic tall wooden windmill with sails on the hill in the right third, a distant little villager chasing, trees and golden fields. Dynamic perspective. The boar is the hero. Big enough and fully visible with breathing room.
+Art direction: beautiful classic hand-printed British countryside railway poster, strong graphic silhouettes, elegant carved gouache linocut shapes and contrasting bands of light, subtle screenprint paper grain, exquisite stylised detail, ripe harvest gold, scarlet, forest green, peacock blue. Bold rather than photographic. Left 38 percent is a dark quiet foreground area of deep pine-green tree silhouette and shaded hillside reserved for large title and menu that will be added later. Main action grouped on right. No design elements or writing. Full bleed.
 ```
 
-The portrait set includes the captain at rest, blinking, worried and smiling, along with the navigator. The chart illustrations include the ship, compass rose, whale, waves and wyrm. The joinery script paints the wood, cloth, paper, brass hardware, sealing wax and two miniature lighthouse views. Godot keeps the carved edges and corner pins intact as the screens change size.
+## The village
 
-## Title illustration
+[The sprite generator](../art_tools/croft.py) draws the terrain tiles, buildings, townspeople, animals, intruders, icons and animation frames. [The print shop](../art_tools/printshop.py) draws the paper and enamel textures, barley ornaments and launcher icon. [The landscape renderer](../game/landscape.gd) composes the village in Godot, including weather, changes of season, daylight, walking, fields and milling.
 
-The title illustration in assets/art/dusk.png was created with the built-in ImageGen tool. Prompt used
+Young Serif sets the headings. Atkinson Hyperlegible sets the work lists, tool descriptions and accounts. See the [Young Serif license](../assets/fonts/YoungSerif-OFL.txt), [Atkinson Hyperlegible license](../assets/fonts/atkinsonhyperlegible-OFL.txt) and [Godot notices](../assets/Godot.txt).
 
-Use case: illustration-story
-Asset type: landscape title screen artwork, extra wide 2:1
-Primary request: beautiful intricate hand-crafted pixel art key art for a cozy yet adventurous lighthouse keeper game. A tiny keeper in a vivid saffron hood, back turned, holding a warm lantern stands on windswept grassy cliff on right foreground looking over an archipelago at twilight. On right third a tall charming ivory lighthouse with red stripes, lit gold beacon, multiple little scandinavian cottages with glowing windows, fir trees, little fishing jetty and a winding path, layered blue cliffs plunging into turquoise waves. Luminous translucent tiny mint jellyfish spirits drifting in on the waves. Warm peach crescent, immense deep blue and coral sunset cloudbanks behind. Full bleed, quiet dark navy open ocean and dark sky with BIG negative space across left 45 percent reserved for UI overlay. All subject interest on right. Strongly pixelated, intentional square pixel clusters like a deluxe 16 bit adventure game, gorgeous evocative lighting, painterly detailed, no gradients, no text, no logo, no UI, no letters, no borders.
+## The sound
+
+[The Barley Mow](../art_tools/air.py) is an original instrumental waltz rendered into a looping score. [Sound generation](../art_tools/rural.py) contains the ElevenLabs prompts for the three countryside loops and twelve effects. All audio ships in Ogg Vorbis format. The game runs offline.
+
+The following optional commands regenerate art, the score and missing sound files. The last command needs an `ELEVENLABS_API_KEY` environment variable and uses ElevenLabs credits for missing cues. The game and CI use the checked-in assets directly.
+
+```sh
+uv run art_tools/croft.py
+uv run art_tools/printshop.py
+uv run art_tools/air.py
+uv run art_tools/rural.py
+```

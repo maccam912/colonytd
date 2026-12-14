@@ -23,7 +23,7 @@ def publish(artifacts, revisions):
     for revision in revisions:
         code, sha = revision["code"], revision["sha"]
         tag = f"build-{code}"
-        apk = artifacts / f"Lanternwake-{code}-{sha}" / f"Lanternwake-{code}.apk"
+        apk = artifacts / f"Croft-{code}-{sha}" / f"Croft-{code}.apk"
         sums = apk.with_name("SHA256SUMS.txt")
         previous = releases.get(tag)
         if previous and not previous["draft"]:
@@ -41,7 +41,7 @@ def publish(artifacts, revisions):
                  f"for Android (ARM).\n\n"
                  f"[Commit {sha[:7]}]({url}/commit/{sha}) · "
                  f"[Build log]({url}/actions/runs/{os.environ['GITHUB_RUN_ID']})")
-        options = ["--target", sha, "--title", f"Lanternwake — Build {code}", "--notes", notes,
+        options = ["--target", sha, "--title", f"Croft — Build {code}", "--notes", notes,
                    "--latest=true" if code > highest else "--latest=false"]
         if previous:
             # An interrupted upload can leave a draft. Only replace draft assets.

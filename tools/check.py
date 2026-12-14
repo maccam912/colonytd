@@ -39,5 +39,5 @@ if __name__ == "__main__":
         subprocess.run([sdk / "apksigner", "verify", "--verbose", apk], check=True)
         package = subprocess.check_output([sdk / "aapt", "dump", "badging", apk], text=True)
         print(package.splitlines()[0])
-        if not package.startswith("package: name='dev.maccam912.lanternwake'"):
+        if not package.startswith("package: name='dev.maccam912.croft'"):
             sys.exit("Unexpected package")

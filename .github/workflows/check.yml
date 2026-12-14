@@ -1,4 +1,4 @@
-name: Verify Lanternwake
+name: Verify Croft
 on:
   pull_request:
   workflow_dispatch:
@@ -17,9 +17,9 @@ jobs:
         run: |
           git lfs fsck
           bash .github/scripts/install-godot.sh
-      - name: Startup, simulation, touch controls and voyage tests
+      - name: Startup, simulation, touch controls and route tests
         run: python3 tools/check.py
-      - name: Check campaign and medal objectives
+      - name: Check the five-year settlement
         run: |
-          "$GODOT_BIN" --headless --script tools/playtest.gd -- --commissions | tee "$RUNNER_TEMP/campaign.txt"
-          grep 'Cleared 24/24   72 stars   405 nights held' "$RUNNER_TEMP/campaign.txt"
+          "$GODOT_BIN" --headless --script tools/season.gd | tee "$RUNNER_TEMP/campaign.txt"
+          grep 'Five winters complete' "$RUNNER_TEMP/campaign.txt"
