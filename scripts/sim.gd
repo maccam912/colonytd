@@ -77,8 +77,8 @@ func radius(b: Dictionary) -> float:
 	return r * (0.85 if weather() == "Mist" else 1.0)
 
 
-func damage(p: int) -> float:
-	var b = s.town[p]
+func damage(p: int, proposed := {}) -> float:
+	var b = s.town[p] if proposed.is_empty() else proposed
 	var value: float = A.SHOT[b.k][1] * [1.0, 1.85, 3.0][b.lv - 1]
 	if 0 in s.learn:
 		value *= 1.15

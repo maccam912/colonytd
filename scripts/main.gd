@@ -377,7 +377,13 @@ func act(key: String):
 			if sim.sail(j):
 				sound.play("bell")
 				modal = ""
-				toast("Boat away   •   %d night return" % sim.s.eta)
+				toast(
+					(
+						"Boat away   •   Back at dawn"
+						if sim.s.eta == 1
+						else "Boat away   •   Back in %d nights" % sim.s.eta
+					)
+				)
 		"roster":
 			details = 0
 			modal = "roster"

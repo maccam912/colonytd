@@ -187,11 +187,27 @@ func placing(x: float, y: float, w: float, h: float):
 	prose(def[2], x + 7, y + 234, w - 14, 21, MUTED, true, 3)
 	var message := "Choose a marked plot"
 	if plot != -1:
+		var b: Dictionary = sim.preview(item)
 		message = "Plot selected"
 		if item in A.TOWERS:
-			message = "Range %.1f   •   %d power" % [sim.radius(sim.structure(item)), A.SHOT[item][1]]
-		if item in ["wood", "stone", "garden"]:
-			message = "Good location  +3" if sim.bonus_plot(plot, item) else "Standard yield"
+			message = "%d hit   •   %.2fs   •   %.1f range" % [sim.damage(plot, b), sim.reload(b), sim.radius(b)]
+		elif item in A.JOBS and item != "inn":
+			var resource = {"wood": "timber", "stone": "stone", "fish": "food", "garden": "food", "school": "ink"}[item]
+			message = "+%d %s at dawn" % [sim.output(plot, b), resource]
+			if sim.bonus_plot(plot, item):
+				message += "   •   Good site"
+		elif item == "house":
+			message = "Capacity   %d → %d" % [sim.beds(), mini(36, sim.beds() + 3)]
+		elif item == "inn":
+			var sites := 0
+			for p in sim.s.town:
+				if (
+					sim.s.town[p].k in A.TOWERS + A.JOBS
+					and sim.s.town[p].k != "inn"
+					and Sim.xy(p).distance_squared_to(Sim.xy(plot)) <= 4.01
+				):
+					sites += 1
+			message = "Sites in reach   •   %d" % sites
 	if sim.idle() == 0 and item in A.JOBS:
 		message = "Needs a free keeper"
 	if not sim.can_pay(def[1]):
@@ -228,7 +244,7 @@ func inspect(x: float, y: float, w: float, h: float):
 	elif k == "lamp":
 		line1 = "Light %d / %d" % [sim.s.hp, sim.max_hp()]
 	elif k == "market":
-		line1 = "%d trades left today" % maxi(0, b.lv + 1 - sim.s.today)
+		line1 = "Trades left today   •   %d" % maxi(0, b.lv + 1 - sim.s.today)
 	mid(line1, x, y + 170, w, 21, CYAN)
 	if tower or job:
 		button(

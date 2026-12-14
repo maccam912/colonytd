@@ -210,14 +210,27 @@ func crew(p: int, change: int) -> bool:
 	if change < 0:
 		put_worker(p, -1)
 		return true
+	put_worker(p, best_available(b.k))
+	return true
+
+
+func best_available(k: String) -> int:
 	var best := -1
 	for i in s.pop:
 		if station(i) != -1:
 			continue
-		if best == -1 or skill(i, b.k) > skill(best, b.k):
+		if best == -1 or skill(i, k) > skill(best, k):
 			best = i
-	put_worker(p, best)
-	return true
+	return best
+
+
+func preview(k: String) -> Dictionary:
+	var b = structure(k)
+	if k in A.TOWERS or k in A.JOBS:
+		b.who = best_available(k)
+		b.crew = 1 if b.who >= 0 else 0
+		b.xp = skill(b.who, k)
+	return b
 
 
 # Keepers learn three trades. Experience stays with them through a change of post.
@@ -323,8 +336,8 @@ func bonus_plot(p: int, k: String) -> bool:
 	)
 
 
-func output(p: int) -> int:
-	var b = s.town[p]
+func output(p: int, proposed := {}) -> int:
+	var b = s.town[p] if proposed.is_empty() else proposed
 	if not b.crew or b.k not in A.JOBS or b.k == "inn":
 		return 0
 	var v: int = {"wood": 7, "stone": 5, "fish": 9, "school": 3, "garden": 6}[b.k]
@@ -461,7 +474,13 @@ func dawn():
 			s.skills[b.who][craft(b.k)] = b.xp
 	s.hp = mini(max_hp(), s.hp + s.heal + (2 if 7 in s.learn else 0))
 	s.harvest = (
-		"Hungry • towers slowed" if hungry else ("+%d new keepers" % arrivals if arrivals else "All keepers fed")
+		"Hungry • towers slowed"
+		if hungry
+		else (
+			"One new keeper"
+			if arrivals == 1
+			else ("+%d new keepers" % arrivals if arrivals else "All keepers fed")
+		)
 	)
 	dock()
 	s.phase = "day"

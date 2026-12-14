@@ -234,8 +234,8 @@ func ledger():
 	var x := p.x
 	var y := p.y
 	txt(sim.isle[0], x, y, 28, WHITE, FACE)
-	txt("%d free keepers   •   %d%% morale" % [sim.idle(), s.morale], x, y + 49, 23, CYAN)
-	txt("Beds %d / %d   •   %d spirits repelled" % [s.pop, sim.beds(), s.kills], x, y + 87, 21, MUTED)
+	txt("Free crew   %d   •   %d%% morale" % [sim.idle(), s.morale], x, y + 49, 23, CYAN)
+	txt("Beds %d / %d   •   Repelled %d" % [s.pop, sim.beds(), s.kills], x, y + 87, 21, MUTED)
 	var v = sim.forecast()
 	for j in 4:
 		icon(GOODS[j], x + 20, y + 161 + j * 52, 36)
@@ -303,7 +303,7 @@ func forecast():
 	}
 	mid(
 		(
-			"Night %d   •   %s   •   %s   •   %d routes"
+			"Night %d   •   %s   •   %s   •   Routes %d"
 			% [sim.s.night, sim.weather(), desc[sim.weather()], sim.paths.size()]
 		),
 		p.x,
@@ -346,7 +346,7 @@ func settings():
 func display_guild():
 	var p := popup("Keepers’ guild", 930, 650)
 	mid(
-		"%d medals available   •   Each rank benefits newly settled islands." % savebook.available(),
+		"Available medals   %d   •   Each rank benefits newly settled islands." % savebook.available(),
 		p.x,
 		p.y,
 		878,
@@ -382,7 +382,7 @@ func outcome():
 	else:
 		sprite("keeper", Vector2(W / 2, p.y + 115), 2.0, false, 0, Color.WHITE)
 	mid(
-		"%d spirits repelled   •   %d keepers   •   %d light" % [s.kills, s.pop, maxi(s.hp, 0)],
+		"Repelled %d   •   %d keepers   •   %d light" % [s.kills, s.pop, maxi(s.hp, 0)],
 		p.x,
 		p.y + 138,
 		664,
@@ -421,7 +421,7 @@ func outcome():
 func trade_panel():
 	var p := popup("Market", 770, 447)
 	var n: int = maxi(0, sim.s.town[selected].lv + 1 - sim.s.today)
-	mid("%d exchanges left today across all markets" % n, p.x, p.y, 718, 21, CYAN)
+	mid("Exchanges remaining today across all markets   •   %d" % n, p.x, p.y, 718, 21, CYAN)
 	for i in 6:
 		var v = sim.exchange(selected, i)
 		var x := p.x + (i % 2) * 363
@@ -583,13 +583,14 @@ func harbour():
 	var p := popup("The harbour", 966, 650)
 	var s = sim.s
 	var line := (
-		"%d free keepers   •   %d food   •   One boat. Each chapter opens a new route." % [sim.idle(), s.stock[2]]
+		"Free crew   %d   •   %d food   •   One boat. Each chapter opens a new route." % [sim.idle(), s.stock[2]]
 	)
 	if s.boat >= 0:
 		var names := []
 		for i in s.away:
 			names.append(sim.nick(i))
-		line = "%s   •   %s   •   %d nights until return" % [A.VOYAGES[s.boat][0], ", ".join(names), s.eta]
+		var due := "Back at dawn" if s.eta == 1 else "Back in %d nights" % s.eta
+		line = "%s   •   %s   •   %s" % [A.VOYAGES[s.boat][0], ", ".join(names), due]
 	mid(line, p.x, p.y, 914, 21, CYAN)
 	for j in 7:
 		var x := p.x + (j % 2) * 461
