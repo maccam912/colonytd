@@ -173,14 +173,17 @@ func _draw():
 		"game":
 			board()
 			watch()
+	if modal != sheet:
+		sheet = modal
+		opened = ui_time
 	if modal != "":
 		overlay()
-	if msg_time > 0 and modal in ["", "trade", "guild"]:
+	if msg_time > 0 and page != "game" and modal == "":
 		var w := clampf(BOLD.get_string_size(last_msg, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x + 56, 230, W - 60)
-		var x := ((rail + left) / 2 if page == "game" and modal == "" else W / 2) - w / 2
-		var y := roof + 90 if modal == "" else base - 73
-		plate(Rect2(x, y, w, 53), DEEP, GOLD, 14, 6)
-		mid(last_msg, x + 10, y + 12, w - 20, 22, WHITE)
+		var x := (W - w) / 2
+		var y := roof + 8
+		skin("paper", Rect2(x, y, w, 53))
+		mid(last_msg, x + 10, y + 12, w - 20, 22, INK)
 	if transition > 0:
 		draw_rect(Rect2(0, 0, W, H), Color(0.026, 0.07, 0.13, minf(1.0, transition * 2.5)))
 
@@ -241,6 +244,7 @@ func touch(pos: Vector2, down: bool, index: int):
 
 
 func select_plot(pos: Vector2):
+	msg_time = 0
 	var p := point_at(pos)
 	if sim.s.phase == "day" and item == "" and not sim.s.town.has(p):
 		# The beacon lantern extends well into the cell above its base.
@@ -292,6 +296,7 @@ func improve(branch := 0):
 
 
 func act(key: String):
+	msg_time = 0
 	var cmd := key.get_slice("/", 0)
 	var arg := key.get_slice("/", 1)
 	var j := int(arg)
@@ -324,13 +329,6 @@ func act(key: String):
 			enter_island(picked, false)
 		"level":
 			data.level = j
-			toast(
-				[
-					"Calm   •   Spirit health 68%",
-					"Keeper   •   Standard strength",
-					"Tempest   •   Spirit health 142%"
-				][j]
-			)
 		"guide":
 			menu_prev = modal
 			section = 0

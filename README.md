@@ -12,15 +12,17 @@ Lanternwake is an offline, landscape Godot strategy game for ARM Android phones 
 
 On the [release page](https://github.com/maccam912/colonytd/releases/latest), download the file named `Lanternwake-<build>.apk`. Open the APK on your Android device. Use later builds from the same repository to update in place and keep local saves. The game has no ads, accounts or in-app purchases.
 
-- **Set sail** for Wickhaven. Place two Lookouts beside bends in the sandy trail. Tap a marked plot to preview coverage before paying. Your founding crew already works a fishery and a woodcutting camp.
+- **Set sail** for Wickhaven. Place two Lookouts beside bends in the sandy trail. Tap a marked plot to see the firing circle and which keeper will take the post. Your founding crew already works a fishery and a woodcutting camp.
 - **Build a colony.** Set a Quarry next to rocks and make room for newcomers with a Cottage. Tap a building to inspect it. You can assign the best available keeper automatically or use Crew to swap two people. They remember their training.
-- **Watch the stores.** The top bar shows the expected net change at dawn, including meals. Tap it for the colony log. Send spare hands on voyages from the Harbour under Towers. A Star loft makes ink for discoveries and advanced towers.
-- **Defend the light.** Check Next tide to learn what is coming. Tap a spirit to direct fire, or tap a tower to change its priority. Still tide stops the wave, Quickfire accelerates your towers and Flare strikes a spot you choose. Each recharges independently.
+- **Watch the stores.** The shelf above the island shows expected net changes at dawn, including meals. Tap a supply or the captain’s message for the colony log. Send spare hands on voyages from the Harbour under Towers. A Star loft makes ink for discoveries and advanced towers.
+- **Defend the light.** Check Next tide to learn what is coming. At night the little ship sails toward the sun as you clear the wave. Tap a spirit to direct fire, or tap a tower to change its priority. Still tide stops the wave, Quickfire accelerates your towers and Flare strikes a spot you choose. Each recharges independently.
 - **Return home.** Open the gear menu to save and visit the island chart or rewind the current morning. Every island has a separate save. An interrupted night resumes paused. Sound, music, hints and motion are adjustable.
 
 ![The settlement at Wickhaven before the eighth night](docs/colony.png)
 
 ## The campaign
+
+![The navigator’s chart of Briar Sound](docs/chart.png)
 
 Six chapters span 24 settlements and 405 nights. Each region opens with one landing. Clear the next two islands in either order to unlock the fourth. Spend medals on eight guild upgrades for new voyages. You can refund them freely. Win an island to continue in endless mode with that settlement intact.
 
@@ -46,4 +48,4 @@ godot --path .
 
 On desktop, click in place of a tap. Space starts a night or pauses combat. Escape backs out of menus. Set `GODOT_BIN` if your Godot executable has a different name or path.
 
-See the [design and testing notes](docs/design.md), [audio sources](docs/audio.md), [title art prompt](docs/art.md) and [Android release process](docs/releases.md). The project includes the [Godot license](assets/Godot.txt) and the font licenses for [Young Serif](assets/fonts/YoungSerif-OFL.txt) and [Atkinson Hyperlegible](assets/fonts/atkinsonhyperlegible-OFL.txt).
+See the [design and testing notes](docs/design.md), [audio sources](docs/audio.md), [original interface art, Wharf typeface and title art prompt](docs/art.md) and [Android release process](docs/releases.md). The project includes the [Godot license](assets/Godot.txt) and the font licenses for [Young Serif](assets/fonts/YoungSerif-OFL.txt) and [Atkinson Hyperlegible](assets/fonts/atkinsonhyperlegible-OFL.txt).

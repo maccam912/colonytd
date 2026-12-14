@@ -16,7 +16,7 @@ The combat model advances at 30 fixed steps per second. The tide forecast and ac
 
 ## Tests and tools
 
-- `python3 tools/check.py` imports assets, starts the game, then runs each script in `tests/`. Tests use isolated profiles. The touch test operates the actual controls through a complete first-island win, a defeat, saved combat and a separate fixture for the finale screen.
+- `python3 tools/check.py` imports assets, starts the game, then runs each script in `tests/`. Tests use isolated profiles. The layout test checks 4:3 and 20:9 viewports, including the touch areas around all 104 plots. The touch test operates the actual controls through a complete first-island win, a defeat, saved combat and a separate fixture for the finale screen.
 - `godot --headless --script tools/playtest.gd -- --commissions` runs all 24 islands with legal actions using a budget of two guild medals per earlier victory. It aims for all optional objectives and uses two of three abilities. Each result lists the lowest remaining light, final stores or goal progress, and simulated time. Add `--detail` to see purchases. Try `--no-skills`, `--difficulty=2` or a space-separated list of island numbers.
 - `godot --headless --script tools/sound_check.gd` exercises the offline mix.
 - To capture real frames, run `godot --headless --script tools/playtest.gd -- --frames 1 12 24` and then `godot --audio-driver Dummy --script tools/gallery.gd`. Images are saved under `build/gallery`.

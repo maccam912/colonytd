@@ -319,12 +319,16 @@ func trade(p: int, i: int) -> bool:
 	return true
 
 
+func tavern_bonus(b: Dictionary) -> float:
+	return (0.12 + b.lv * 0.08 + 0.01 * b.xp) * (2.0 if rule == "siren" else 1.0) if b.crew else 0.0
+
+
 func support(p: int) -> float:
 	var best := 0.0
 	for q in s.town:
 		var b = s.town[q]
 		if b.k == "inn" and b.crew > 0 and xy(q).distance_squared_to(xy(p)) <= 4.01:
-			best = maxf(best, (0.12 + b.lv * 0.08 + 0.01 * b.xp) * (2.0 if rule == "siren" else 1.0))
+			best = maxf(best, tavern_bonus(b))
 	return best
 
 

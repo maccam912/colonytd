@@ -14,6 +14,8 @@ func _initialize():
 func shot(name: String):
 	game.transition = 0
 	game.msg_time = 0
+	game.sheet = game.modal
+	game.opened = game.ui_time - 1.0
 	await process_frame
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(dir + "/" + name + ".png")
@@ -24,12 +26,30 @@ func run():
 	game = load("res://scenes/main.tscn").instantiate()
 	root.add_child(game)
 	await shot("title")
+	for key in ["pause", "credits"]:
+		game.act(key)
+		await shot(key)
+		game.act("close")
 	game.act("chart")
 	await shot("chart")
+	game.act("guild")
+	await shot("guild")
+	game.act("close")
+	game.act("region/1")
+	await shot("locked")
+	game.act("region/-1")
 	game.act("start")
 	await shot("guide")
+	for i in range(1, 6):
+		game.act("next")
+		await shot("guide-" + str(i))
 	game.act("close")
 	await shot("day")
+	game.act("pause")
+	await shot("settings")
+	game.act("close")
+	game.act("tab/2")
+	await shot("study")
 	game.act("tab/1")
 	await shot("colony")
 	game.act("buy/wood")
@@ -40,6 +60,7 @@ func run():
 	await shot("lamp")
 	game.act("clear")
 	game.select_plot(game.position_of(game.sim.s.town.keys()[1]))
+	await shot("inspect")
 	game.act("roster")
 	await shot("crew")
 	game.act("close")
@@ -52,12 +73,32 @@ func run():
 		game.act("buy/bow")
 		game.select_plot(game.position_of(p))
 		game.act("place")
+	game.select_plot(game.position_of(43))
+	await shot("tower")
+	# A separate supply fixture exercises the two specializations.
+	var morning: Dictionary = game.sim.s.duplicate(true)
+	game.sim.s.stock[3] = 2
+	game.act("upgrade")
+	game.act("upgrade")
+	assert(game.modal == "branch")
+	await shot("branch")
+	game.act("close")
+	game.sim.restore(morning)
+	game.act("clear")
 	game.act("begin")
 	game.night_mix = 1.0
 	for j in 259:
 		game.sim.step(1.0 / 30)
 	game.fx.clear()
 	await shot("night")
+	game.act("skill/0")
+	game.act("skill/1")
+	game.act("skill/2")
+	await shot("aimed")
+	game.act("chart")
+	await shot("resume")
+	game.act("home")
+	await shot("continue")
 	for pair in [[1, 8], [12, 9], [12, 18], [24, 24]]:
 		var path = dir + "/island-%d-%d.state" % pair
 		if not FileAccess.file_exists(path):
