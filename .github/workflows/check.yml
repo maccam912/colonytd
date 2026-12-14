@@ -1,0 +1,25 @@
+name: Verify Lanternwake
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          lfs: true
+          persist-credentials: false
+      - name: Install pinned Godot editor and verify assets
+        run: |
+          git lfs fsck
+          bash .github/scripts/install-godot.sh
+      - name: Startup, simulation, touch controls and voyage tests
+        run: python3 tools/check.py
+      - name: Check campaign and medal objectives
+        run: |
+          "$GODOT_BIN" --headless --script tools/playtest.gd -- --commissions | tee "$RUNNER_TEMP/campaign.txt"
+          grep 'Cleared 24/24   72 stars   405 nights held' "$RUNNER_TEMP/campaign.txt"
